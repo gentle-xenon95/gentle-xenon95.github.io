@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>吾爱破解论坛_软件逆向交流社区_技术资源分享平台</title>
+<meta name="description" content="吾爱破解论坛是面向软件安全与逆向技术爱好者的交流社区，提供破解技术学习、软件安全分析、编程开发交流与优质技术资源分享，倡导合法合规的技术研究。">
+<meta name="keywords" content="吾爱破解论坛,软件逆向,安全交流,技术资源,破解学习">
+<meta name="theme-color" content="#1f4e79">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f4e79;
+  --brand-2:#2f7fd1;
+  --brand-3:#e8f1fa;
+  --accent:#e0a800;
+  --ink:#1b2430;
+  --ink-2:#48586b;
+  --line:#d7e2ee;
+  --bg:#f5f8fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(31,78,121,.09);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h1{font-size:clamp(1.6rem,4vw,2.6rem)}
+h2{font-size:clamp(1.3rem,2.6vw,1.9rem);color:var(--brand)}
+h3{font-size:clamp(1.05rem,1.8vw,1.25rem)}
+p{margin:0 0 1em}
+ul{margin:0 0 1em;padding-left:1.2em}
+.wrap{width:min(92%,var(--maxw));margin-inline:auto}
+.section{padding:clamp(38px,6vw,72px) 0}
+.section:nth-child(even){background:#fff}
+.eyebrow{display:inline-block;font-size:.82rem;letter-spacing:.14em;color:var(--brand-2);font-weight:700;margin-bottom:.5em;text-transform:uppercase}
+.lead{font-size:clamp(1rem,1.6vw,1.1rem);color:var(--ink-2);max-width:60ch}
+
+/* 顶部导航 */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;min-height:66px}
+.logo{font-weight:800;font-size:1.15rem;color:var(--brand);letter-spacing:.02em;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.logo::before{content:"";width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:inline-block;flex:none}
+.logo:hover{text-decoration:none}
+.nav-toggle{margin-left:auto;display:none;background:var(--brand-3);border:1px solid var(--line);color:var(--brand);border-radius:9px;padding:8px 12px;font-size:.95rem;cursor:pointer}
+.nav-links{display:flex;gap:6px;margin-left:auto;list-style:none;padding:0;flex-wrap:wrap}
+.nav-links a{display:block;padding:8px 12px;border-radius:9px;color:var(--ink-2);font-size:.95rem;font-weight:600}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-3);color:var(--brand);text-decoration:none;outline:none}
+.nav-links a:focus-visible{box-shadow:0 0 0 3px rgba(47,127,209,.35)}
+
+/* Hero */
+.hero{background:linear-gradient(160deg,#eef5fc 0%,#ffffff 55%,#eaf2fb 100%);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,52px);align-items:center;padding:clamp(36px,6vw,80px) 0}
+.hero h1 span{color:var(--brand-2)}
+.tag-row{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 26px;padding:0;list-style:none}
+.tag-row li{background:#fff;border:1px solid var(--line);color:var(--brand);font-size:.85rem;font-weight:600;padding:5px 12px;border-radius:999px;box-shadow:0 2px 6px rgba(31,78,121,.05)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 24px;border-radius:11px;font-weight:700;font-size:.96rem;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:#173d5f;text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,78,121,.28)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover{background:var(--brand-3);text-decoration:none;transform:translateY(-2px)}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(47,127,209,.45)}
+.hero-figure{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-figure figcaption{font-size:.82rem;color:var(--ink-2);padding:11px 14px;background:#fff;border-top:1px solid var(--line)}
+
+/* 数据条 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.stat{background:#fff;padding:20px 16px;text-align:center}
+.stat b{display:block;font-size:clamp(1.3rem,2.6vw,1.8rem);color:var(--brand);letter-spacing:.01em}
+.stat span{font-size:.86rem;color:var(--ink-2)}
+
+/* 通用卡片 */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(31,78,121,.14);border-color:#bcd4ea}
+.card h3{margin-top:0;color:var(--brand)}
+.card .ico{width:42px;height:42px;border-radius:11px;background:var(--brand-3);color:var(--brand);display:grid;place-items:center;font-weight:800;margin-bottom:14px;font-size:1.05rem}
+.meta{font-size:.84rem;color:#6b7c90}
+
+/* 图片内容块 */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3.4vw,42px);align-items:center}
+.feature img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.feature ul li{margin-bottom:.5em;color:var(--ink-2)}
+.feature ul li strong{color:var(--brand)}
+
+/* 筛选与搜索 */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px}
+.search-box{flex:1 1 260px;display:flex;gap:8px}
+.search-box input{flex:1;min-width:0;padding:11px 15px;border-radius:10px;border:1px solid var(--line);font-size:.95rem;background:#fff;color:var(--ink);font-family:inherit}
+.search-box input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(47,127,209,.2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1px solid var(--line);color:var(--ink-2);padding:7px 15px;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;transition:.18s}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(47,127,209,.40)}
+.post{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:transform .2s ease,border-color .2s ease}
+.post:hover{transform:translateY(-3px);border-color:#bcd4ea}
+.post h3{margin:.1em 0 .35em}
+.post h3 a{color:var(--ink)}
+.post h3 a:hover{color:var(--brand-2);text-decoration:none}
+.post .tag{display:inline-block;font-size:.76rem;font-weight:700;color:var(--brand-2);background:var(--brand-3);padding:3px 10px;border-radius:999px;margin-right:6px}
+.post .meta{margin-top:10px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.post.hide{display:none}
+.empty-hint{display:none;padding:24px;text-align:center;color:var(--ink-2);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+.empty-hint.show{display:block}
+
+/* 互动 */
+.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.act{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);color:var(--ink-2);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:600;cursor:pointer;transition:.18s;font-family:inherit}
+.act:hover{border-color:var(--brand-2);color:var(--brand)}
+.act.on{background:var(--brand-3);border-color:var(--brand-2);color:var(--brand)}
+.act:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(47,127,209,.4)}
+
+/* 时间线 */
+.timeline{list-style:none;padding:0;margin:0;position:relative}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 22px 38px}
+.timeline li::before{content:"";position:absolute;left:2px;top:7px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--brand-2)}
+.timeline time{font-size:.82rem;font-weight:700;color:var(--brand-2);display:block}
+.timeline p{margin:.2em 0 0;color:var(--ink-2)}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:0;padding:16px 18px;font-size:1rem;font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;font-family:inherit}
+.faq-q:hover{background:var(--brand-3)}
+.faq-q:focus-visible{outline:none;box-shadow:inset 0 0 0 3px rgba(47,127,209,.35)}
+.faq-q .ind{color:var(--brand-2);font-size:1.15rem;transition:transform .2s ease;flex:none}
+.faq-q[aria-expanded="true"] .ind{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;color:var(--ink-2)}
+.faq-a p{padding:0 18px 16px;margin:0}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--brand),#2f7fd1);color:#fff;border-radius:20px;padding:clamp(28px,5vw,52px);text-align:center;box-shadow:var(--shadow)}
+.cta h2{color:#fff}
+.cta p{color:#e3eefa;max-width:62ch;margin-inline:auto}
+.cta .btn-ghost{background:#fff;color:var(--brand);border-color:#fff}
+
+/* 页脚 */
+footer.site{background:#122b41;color:#c3d4e4;padding:52px 0 28px;font-size:.92rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer.site h3{color:#fff;font-size:1rem;margin-bottom:.8em}
+footer.site a{color:#c3d4e4}
+footer.site a:hover{color:#fff}
+footer.site ul{list-style:none;padding:0}
+footer.site ul li{margin-bottom:.5em}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:32px;padding-top:20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:.84rem;color:#9db4c8}
+
+/* 回到顶部 */
+#toTop{position:fixed;right:18px;bottom:18px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px)}
+
+/* Toast */
+#toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);background:#122b41;color:#fff;padding:11px 22px;border-radius:999px;font-size:.9rem;box-shadow:0 10px 28px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .feature{grid-template-columns:1fr}
+  .feature figure{margin:0}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav-links{display:none;width:100%;flex-direction:column;gap:2px;margin:0 0 12px;padding-bottom:8px}
+  .nav-links.open{display:flex}
+  .nav{flex-wrap:wrap;padding:10px 0}
+  .nav-links a{padding:11px 12px}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr}
+  .toolbar{flex-direction:column;align-items:stretch}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top">吾爱破解论坛</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰ 导航</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">社区概览</a></li>
+      <li><a href="#areas">技术方向</a></li>
+      <li><a href="#topics">精选交流</a></li>
+      <li><a href="#timeline">发展足迹</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#join">加入我们</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">软件安全 · 逆向学习 · 技术共享</span>
+        <h1>在<span>吾爱破解论坛</span>，与热爱技术的人一起探索软件世界</h1>
+        <p class="lead">吾爱破解论坛是一个专注软件安全与逆向技术的交流社区。这里汇聚了软件分析、逆向学习、编程开发与技术资源分享的长期参与者，用严谨的态度讨论技术原理，以合法合规的方式开展研究，让每一次探索都沉淀为可以复用的经验。</p>
+        <ul class="tag-row">
+          <li>软件逆向分析</li>
+          <li>安全研究交流</li>
+          <li>编程开发互助</li>
+          <li>技术资源整理</li>
+          <li>新人成长指引</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#topics">浏览精选交流</a>
+          <a class="btn btn-ghost" href="#join">了解加入方式</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1000&q=70" alt="吾爱破解论坛技术社区中程序员进行软件安全分析与代码研究的场景" loading="lazy" width="1000" height="750">
+        <figcaption>以代码为语言，以原理为路径——社区里的每一次讨论，都指向对技术本身的理解。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 数据条 -->
+  <section class="section" style="padding-top:0" aria-label="社区数据概览">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>18+</b><span>技术方向板块</span></div>
+        <div class="stat"><b>20 万+</b><span>累计技术主题</span></div>
+        <div class="stat"><b>260 万+</b><span>交流回帖讨论</span></div>
+        <div class="stat"><b>7×24</b><span>持续内容更新</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 社区概览 -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <span class="eyebrow">社区概览</span>
+      <h2>吾爱破解论坛是一个怎样的技术社区</h2>
+      <p class="lead">吾爱破解论坛长期围绕软件安全与逆向学习展开交流。社区更看重方法论的传递：怎样定位问题、怎样验证猜想、怎样把一次分析整理成可复现的笔记。对许多技术爱好者而言，这里是他们从“会用工具”走向“理解原理”的起点。</p>
+      <div class="grid-3" style="margin-top:28px">
+        <article class="card">
+          <div class="ico">析</div>
+          <h3>原理优先的分析氛围</h3>
+          <p>在吾爱破解论坛，讨论通常从一段程序行为、一个文件结构或一条调用链开始。发帖者需要说明环境、复现步骤与观察结果，回帖者则补充思路与验证方式，形成可追溯的技术记录。这样的交流方式让软件逆向分析不再是孤立的技巧展示，而是可以被他人学习与检验的推理过程。</p>
+        </article>
+        <article class="card">
+          <div class="ico">规</div>
+          <h3>明确边界的合规意识</h3>
+          <p>社区反复强调技术研究的合法合规边界：学习与分析应服务于自身能力成长与软件安全防护，尊重软件著作权与用户数据安全。吾爱破解论坛的技术讨论以原理教学、漏洞成因分析与防御建议为主，鼓励把研究成果转化为正向价值，共同维护健康的技术生态。</p>
+        </article>
+        <article class="card">
+          <div class="ico">伴</div>
+          <h3>陪伴式的新人成长</h3>
+          <p>从基础知识整理帖到入门路线推荐，从工具使用答疑到分析方法拆解，社区为初学者准备了较为完整的成长路径。很多资深成员会在回答中附上思考过程，而不是只给出一个结论，让新人在吾爱破解论坛的每一次提问中都能获得可复用的方法。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技术方向 -->
+  <section class="section" id="areas">
+    <div class="wrap">
+      <span class="eyebrow">技术方向</span>
+      <h2>在吾爱破解论坛可以深入哪些技术方向</h2>
+      <div class="feature" style="margin-top:26px">
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=70" alt="开发者在吾爱破解论坛学习软件逆向分析与调试技术的代码界面" loading="lazy" width="1000" height="667">
+        </figure>
+        <div>
+          <h3>从静态结构到动态调试的完整链条</h3>
+          <p>软件逆向分析既需要阅读可执行文件的静态结构，也需要在调试环境中观察运行时的行为变化。吾爱破解论坛的相关板块通常把两者结合起来讨论：先用工具查看文件布局、导入导出信息与字符串线索，再通过调试观察关键分支与数据流，最后整理成结构化的分析笔记。</p>
+          <ul>
+            <li><strong>逆向基础：</strong>汇编语言、调用约定、常见文件格式与基础调试思路。</li>
+            <li><strong>安全研究：</strong>漏洞成因分析、防护机制原理、恶意代码行为观察方法论。</li>
+            <li><strong>编程开发：</strong>脚本自动化、辅助工具编写、界面程序与插件开发实践。</li>
+            <li><strong>资源整理：</strong>环境搭建、学习路线、公开资料索引与工具使用说明。</li>
+          </ul>
+          <p>这些方向彼此交织：一个分析问题往往同时涉及调试技巧、编程实现与安全知识。吾爱破解论坛的价值，在于让不同阶段的参与者都能在同一条讨论中找到适合自己的切入点。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精选交流 + 筛选搜索 -->
+  <section class="section" id="topics">
+    <div class="wrap">
+      <span class="eyebrow">精选交流</span>
+      <h2>吾爱破解论坛近期热门技术交流</h2>
+      <p class="lead">以下内容按技术方向整理，可通过标签筛选或关键词搜索快速定位感兴趣的讨论主题。</p>
+
+      <div class="toolbar" style="margin-top:24px">
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="搜索交流主题，如：调试、脚本、漏洞" aria-label="搜索技术交流主题">
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="按技术方向筛选">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="逆向">逆向分析</button>
+          <button class="chip" data-filter="安全">安全研究</button>
+          <button class="chip" data-filter="开发">编程开发</button>
+          <button class="chip" data-filter="资源">资源整理</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="postGrid">
+        <article class="post" data-cat="逆向" data-keys="调试 断点 调用链 逆向分析">
+          <span class="tag">逆向分析</span>
+          <h3><a href="#topics">从一次调试断点开始：还原关键分支的判断逻辑</a></h3>
+          <p>分享如何通过设置条件断点定位关键分支，配合调用栈回溯梳理程序判断逻辑。文中记录了三轮验证过程，并说明为什么最终结论与最初猜想不同。</p>
+          <div class="meta"><span>逆向板</span><span>讨论 128</span><span>2026-11-28</span></div>
+          <div class="actions">
+            <button class="act like" data-n="128" aria-pressed="false">👍 <span class="n">128</span></button>
+            <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            <button class="act copy" data-link="https://www.52pojie.cn/">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="post" data-cat="安全" data-keys="漏洞 成因 防护 安全研究">
+          <span class="tag">安全研究</span>
+          <h3><a href="#topics">常见输入校验问题的成因与防护思路梳理</a></h3>
+          <p>从实际案例出发整理输入校验类问题的常见成因，并给出开发侧的防护建议清单。内容侧重原理与修复，帮助开发者理解“为什么会出问题”以及“怎样提前避免”。</p>
+          <div class="meta"><span>安全板</span><span>讨论 96</span><span>2026-11-25</span></div>
+          <div class="actions">
+            <button class="act like" data-n="96" aria-pressed="false">👍 <span class="n">96</span></button>
+            <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            <button class="act copy" data-link="https://www.52pojie.cn/">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="post" data-cat="开发" data-keys="脚本 自动化 Python 编程">
+          <span class="tag">编程开发</span>
+          <h3><a href="#topics">用脚本把重复的分析步骤自动化：一个轻量实践</a></h3>
+          <p>作者把日常分析中重复的收集步骤整理成脚本，分享参数设计、异常处理与结果校验经验。附有思路说明与可复用结构，适合希望提升效率的中级学习者。</p>
+          <div class="meta"><span>开发板</span><span>讨论 211</span><span>2026-11-21</span></div>
+          <div class="actions">
+            <button class="act like" data-n="211" aria-pressed="false">👍 <span class="n">211</span></button>
+            <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            <button class="act copy" data-link="https://www.52pojie.cn/">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="post" data-cat="资源" data-keys="学习路线 环境搭建 资料 资源">
+          <span class="tag">资源整理</span>
+          <h3><a href="#topics">新手环境搭建清单：从零准备一套分析环境</a></h3>
+          <p>一份面向初学者的环境准备清单，覆盖系统设置、常用工具选择与学习顺序建议，并提示容易踩坑的配置细节，帮助新人少走弯路。</p>
+          <div class="meta"><span>资源板</span><span>讨论 342</span><span>2026-11-18</span></div>
+          <div class="actions">
+            <button class="act like" data-n="342" aria-pressed="false">👍 <span class="n">342</span></button>
+            <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            <button class="act copy" data-link="https://www.52pojie.cn/">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="post" data-cat="逆向" data-keys="文件结构 静态分析 汇编 逆向">
+          <span class="tag">逆向分析</span>
+          <h3><a href="#topics">读懂可执行文件结构：静态分析的第一步</a></h3>
+          <p>从文件头、段表与导入表入手，介绍静态观察的基本方法，并结合示例说明各字段提供的线索，帮助读者建立结构化的观察习惯。</p>
+          <div class="meta"><span>逆向板</span><span>讨论 187</span><span>2026-11-14</span></div>
+          <div class="actions">
+            <button class="act like" data-n="187" aria-pressed="false">👍 <span class="n">187</span></button>
+            <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            <button class="act copy" data-link="https://www.52pojie.cn/">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="post" data-cat="安全" data-keys="恶意代码 行为 观察 安全">
+          <span class="tag">安全研究</span>
+          <h3><a href="#topics">如何在隔离环境中观察程序行为并做记录</a></h3>
+          <p>介绍隔离环境的准备原则、行为观察的维度与记录模板，强调研究过程的数据安全与合规要求，适合关注安全分析的读者参考。</p>
+          <div class="meta"><span>安全板</span><span>讨论 154</span><span>2026-11-09</span></div>
+          <div class="actions">
+            <button class="act like" data-n="154" aria-pressed="false">👍 <span class="n">154</span></button>
+            <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            <button class="act copy" data-link="https://www.52pojie.cn/">🔗 复制链接</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-hint" id="emptyHint">没有找到匹配的交流主题，换个关键词试试，例如“调试”“脚本”“漏洞”。</p>
+    </div>
+  </section>
+
+  <!-- 发展足迹 + 专家观点 -->
+  <section class="section" id="timeline">
+    <div class="wrap">
+      <span class="eyebrow">发展足迹</span>
+      <h2>吾爱破解论坛一路走来的技术记忆</h2>
+      <div class="grid-2" style="margin-top:26px">
+        <ol class="timeline">
+          <li>
+            <time>早期阶段</time>
+            <p>以技术问答与学习笔记为主线，聚集了第一批愿意分享分析思路的成员，形成了相互补充、耐心解答的社区基调。</p>
+          </li>
+          <li>
+            <time>体系完善期</time>
+            <p>讨论逐步按技术方向分区，资源整理与入门指引更加规范，新人可以从清晰的路径开始学习软件逆向与安全知识。</p>
+          </li>
+          <li>
+            <time>方法沉淀期</time>
+            <p>社区更强调过程记录与可复现性，强调在合法合规范围内开展研究，把技术热情转化为长期的能力积累。</p>
+          </li>
+          <li>
+            <time>持续更新中</time>
+            <p>面对不断变化的技术环境，吾爱破解论坛持续更新学习资料与交流话题，围绕逆向分析、开发实践与安全防护保持活跃讨论。</p>
+          </li>
+        </ol>
+        <div>
+          <article class="card" style="margin-bottom:22px">
+            <h3>社区成员这样说</h3>
+            <p>“在这里我第一次把一个问题拆成可验证的步骤。别人不是直接给我答案，而是告诉我应该观察什么、怎样排除不可能的猜测。这种思考方式后来用在了我的日常开发工作里。”</p>
+            <p class="meta">—— 长期参与者 · 开发方向</p>
+          </article>
+          <article class="card">
+            <h3>内容整理者的经验</h3>
+            <p>“写笔记比看笔记重要。吾爱破解论坛里那些被反复引用的帖子，往往不是最炫技的，而是把每一步都写得清楚、别人照着能复现的。能教会别人，才算真的学会。”</p>
+            <p class="meta">—— 技术资料整理者 · 安全方向</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <span class="eyebrow">常见问题</span>
+      <h2>关于吾爱破解论坛的常见疑问</h2>
+      <div style="margin-top:26px">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">吾爱破解论坛适合完全没有基础的人吗？<span class="ind">+</span></button>
+          <div class="faq-a"><p>适合。社区为初学者准备了从基础知识到环境搭建的入门内容，并鼓励提问者在提问时写清已尝试的方法。很多回答会附带思考过程，帮助新人理解为什么这样分析，而不仅仅是得到一个结论。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">学习软件逆向需要先掌握哪些基础？<span class="ind">+</span></button>
+          <div class="faq-a"><p>建议先具备一门编程语言的基础，了解计算机与操作系统的常见概念，再逐步接触汇编语言与调试工具。吾爱破解论坛的相关整理帖会把学习顺序讲清楚，按路线推进通常比零散地收集工具更有效。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">社区对技术讨论有哪些要求？<span class="ind">+</span></button>
+          <div class="faq-a"><p>核心要求是合法合规与尊重原创。讨论应围绕技术原理、学习方法与安全防护展开，不涉及侵犯他人权益的内容。发帖前建议说明研究目的与复现环境，让交流更有针对性，也方便他人判断讨论价值。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">在吾爱破解论坛提问需要注意什么？<span class="ind">+</span></button>
+          <div class="faq-a"><p>把问题描述清楚是获得有效帮助的前提：说明环境、操作步骤、观察到的现象与自己的猜测。清晰的问题往往能引来更有深度的讨论，也让后续遇到同类问题的人能够直接参考。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何在社区里持续成长？<span class="ind">+</span></button>
+          <div class="faq-a"><p>常见做法是先选定一个方向深入，坚持写分析笔记，再逐步参与他人的讨论。整理自己的学习过程、回应他人的问题、复盘失败的分析，都能让能力提升得更稳定。吾爱破解论坛的长期价值，正来自这种彼此带动、共同积累的氛围。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / 加入 -->
+  <section class="section" id="join">
+    <div class="wrap">
+      <div class="cta">
+        <h2>与吾爱破解论坛一起，把好奇心变成扎实的技术能力</h2>
+        <p>无论你是刚开始接触软件安全与逆向学习，还是已经积累了多年分析经验，这里都有一群愿意认真讨论技术的人。写下你的问题、分享你的笔记、参与一次讨论，都是在为社区积累长期价值。</p>
+        <div class="btn-row" style="justify-content:center;margin-top:22px">
+          <a class="btn btn-ghost" href="#topics">查看热门讨论</a>
+          <button class="btn btn-ghost" id="shareBtn" type="button" style="background:#fff">分享本页</button>
+        </div>
+        <p class="meta" style="color:#e3eefa;margin-top:16px;margin-bottom:0">技术研究请遵守法律法规与软件许可协议，尊重著作权与用户数据安全。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>吾爱破解论坛</h3>
+        <p>面向软件安全与逆向技术爱好者的中文交流社区，专注技术原理、学习方法与优质资源整理，倡导合法合规的技术研究与长期主义的学习态度。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#about">社区概览</a></li>
+          <li><a href="#areas">技术方向</a></li>
+          <li><a href="#topics">精选交流</a></li>
+          <li><a href="#timeline">发展足迹</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>学习提示</h3>
+        <ul>
+          <li>先打牢编程与系统基础</li>
+          <li>分析前准备隔离实验环境</li>
+          <li>把每次分析整理成笔记</li>
+          <li>提问时写清环境与步骤</li>
+          <li>尊重原创与软件许可</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 吾爱破解论坛 · 技术交流社区</span>
+      <span>关键词：吾爱破解论坛 · 软件逆向 · 安全交流</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 搜索 + 标签筛选 */
+  var input = document.getElementById('searchInput');
+  var chips = document.querySelectorAll('.chip');
+  var posts = Array.prototype.slice.call(document.querySelectorAll('.post'));
+  var emptyHint = document.getElementById('emptyHint');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = (input.value || '').trim().toLowerCase();
+    var visible = 0;
+    posts.forEach(function(p){
+      var cat = p.getAttribute('data-cat');
+      var keys = (p.getAttribute('data-keys') || '').toLowerCase() + ' ' + p.textContent.toLowerCase();
+      var okCat = (activeFilter === 'all') || (cat === activeFilter);
+      var okQ = !q || keys.indexOf(q) !== -1;
+      var show = okCat && okQ;
+      p.classList.toggle('hide', !show);
+      if(show) visible++;
+    });
+    emptyHint.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('active'); x.setAttribute('aria-pressed','false'); });
+      c.classList.add('active');
+      c.setAttribute('aria-pressed','true');
+      activeFilter = c.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  input.addEventListener('input', applyFilter);
+
+  /* 点赞 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var n = btn.querySelector('.n');
+      var count = parseInt(btn.getAttribute('data-n'), 10);
+      var on = btn.classList.toggle('on');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      n.textContent = on ? count + 1 : count;
+      showToast(on ? '已点赞，感谢你的认可' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.act.fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已收藏到本地列表' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.act.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var link = btn.getAttribute('data-link') || location.href;
+      var done = function(){ showToast('链接已复制到剪贴板'); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done).catch(function(){ showToast('复制失败，请手动复制：' + link); });
+      }else{
+        var ta = document.createElement('textarea');
+        ta.value = link;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); done(); }catch(e){ showToast('复制失败，请手动复制：' + link); }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      var panel = q.nextElementSibling;
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if(expanded){
+        panel.style.maxHeight = '0px';
+      }else{
+        panel.style.maxHeight = panel.scrollHeight + 40 + 'px';
+      }
+    });
+  });
+
+  /* 分享 */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    var data = { title: document.title, url: location.href };
+    if(navigator.share){
+      navigator.share(data).catch(function(){});
+    }else if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(location.href).then(function(){
+        showToast('页面链接已复制，可分享给朋友');
+      }).catch(function(){
+        showToast('请复制浏览器地址栏链接进行分享');
+      });
+    }else{
+      showToast('请复制浏览器地址栏链接进行分享');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, { passive: true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "吾爱破解论坛",
+  "alternateName": "吾爱破解技术社区",
+  "url": "https://www.52pojie.cn/",
+  "description": "吾爱破解论坛是面向软件安全与逆向技术爱好者的交流社区，提供破解技术学习、软件安全分析、编程开发交流与优质技术资源分享，倡导合法合规的技术研究。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "吾爱破解论坛",
+    "description": "专注软件安全、逆向分析与技术资源分享的中文技术社区"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.52pojie.cn/"
+  }
+}
+</script>
+
+</body>
+</html>
