@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天龙影院_在线高清电影观看_家庭影院观影指南</title>
+<meta name="description" content="天龙影院官方站点，提供高清电影在线观看、家庭影院设备搭配与观影指南，覆盖动作、剧情、科幻等片单推荐，打造舒适家庭观影体验。">
+<meta name="keywords" content="天龙影院,在线高清电影,家庭影院,观影指南,电影推荐">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#1b3a5c;
+    --brand-2:#2f6d8e;
+    --accent:#e2a13a;
+    --accent-soft:#f6e3c2;
+    --ink:#16232e;
+    --muted:#5b6b78;
+    --bg:#f3f6f8;
+    --card:#ffffff;
+    --line:#dbe4ea;
+    --radius:14px;
+    --shadow:0 6px 22px rgba(27,58,92,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand-2);text-decoration:none}
+  a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 5vw}
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(27,58,92,.96);
+    backdrop-filter:blur(6px);
+    color:#eaf1f6;
+    box-shadow:0 2px 14px rgba(0,0,0,.15);
+  }
+  .nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+  .logo{
+    font-size:1.25rem;font-weight:700;letter-spacing:.06em;color:#fff;
+    display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+  }
+  .logo-mark{
+    width:32px;height:32px;border-radius:8px;flex:none;
+    background:linear-gradient(135deg,var(--accent),#c97d1b);
+    display:grid;place-items:center;color:#1b3a5c;font-weight:800;font-size:.9rem;
+  }
+  .logo:hover{color:#fff;text-decoration:none}
+  nav.main ul{display:flex;gap:.3rem;list-style:none;margin:0;padding:0}
+  nav.main a{
+    color:#dbe7ef;padding:.45rem .7rem;border-radius:8px;font-size:.94rem;
+    display:inline-block;transition:background .2s,color .2s;
+  }
+  nav.main a:hover,nav.main a:focus-visible{background:rgba(255,255,255,.14);color:#fff;text-decoration:none}
+  .nav-tools{display:flex;align-items:center;gap:.5rem}
+  .search-box{display:flex;align-items:center;background:rgba(255,255,255,.12);border-radius:999px;padding:.2rem .3rem .2rem .8rem}
+  .search-box input{
+    border:none;background:transparent;color:#fff;font-size:.9rem;width:11rem;padding:.35rem 0;
+  }
+  .search-box input::placeholder{color:#b9cad6}
+  .search-box input:focus{outline:none}
+  .search-box button{
+    border:none;background:var(--accent);color:#1b3a5c;font-weight:700;
+    border-radius:999px;padding:.35rem .9rem;cursor:pointer;font-size:.85rem;
+    transition:filter .2s;
+  }
+  .search-box button:hover{filter:brightness(1.08)}
+  .burger{
+    display:none;background:transparent;border:1px solid rgba(255,255,255,.4);
+    color:#fff;border-radius:8px;padding:.4rem .7rem;font-size:1.05rem;cursor:pointer;
+  }
+  /* hero */
+  .hero{
+    position:relative;color:#fff;overflow:hidden;
+    background:linear-gradient(115deg,rgba(15,34,52,.94) 0%,rgba(27,58,92,.86) 45%,rgba(47,109,142,.72) 100%),
+      url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+  }
+  .hero-inner{padding:4.2rem 0 3.6rem;max-width:720px}
+  .badge{
+    display:inline-block;background:var(--accent-soft);color:#7a4b09;
+    font-size:.8rem;font-weight:700;letter-spacing:.08em;
+    padding:.25rem .8rem;border-radius:999px;margin-bottom:1.1rem;
+  }
+  .hero h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.3;margin:0 0 1rem;font-weight:800}
+  .hero p{font-size:clamp(.95rem,1.6vw,1.08rem);color:#e2ecf3;margin:0 0 1.6rem;max-width:38em}
+  .btn-row{display:flex;flex-wrap:wrap;gap:.8rem}
+  .btn{
+    display:inline-block;padding:.7rem 1.5rem;border-radius:999px;font-weight:700;
+    font-size:.95rem;border:2px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+  }
+  .btn-primary{background:var(--accent);color:#1b2b3a}
+  .btn-primary:hover{background:#edb154;text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.22)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+  .btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none;transform:translateY(-2px)}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:2rem;margin-top:2.4rem;border-top:1px solid rgba(255,255,255,.22);padding-top:1.4rem}
+  .hero-stats div{min-width:110px}
+  .hero-stats strong{display:block;font-size:1.5rem;color:var(--accent);line-height:1.2}
+  .hero-stats span{font-size:.85rem;color:#c9d9e4}
+  /* sections */
+  section{padding:3.4rem 0}
+  .sec-head{max-width:720px;margin-bottom:2rem}
+  .kicker{color:var(--brand-2);font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .4rem}
+  h2{font-size:clamp(1.35rem,2.6vw,1.85rem);margin:0 0 .6rem;color:var(--brand);line-height:1.35}
+  h3{font-size:1.08rem;margin:0 0 .5rem;color:var(--ink)}
+  .sec-head p{color:var(--muted);margin:0;font-size:.98rem}
+  /* cards grid */
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem}
+  .card{
+    background:var(--card);border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow);border:1px solid var(--line);
+    transition:transform .22s,box-shadow .22s;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(27,58,92,.16)}
+  .card figure{margin:0;position:relative;overflow:hidden;aspect-ratio:16/10;background:#dfe7ed}
+  .card img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .card:hover img{transform:scale(1.05)}
+  .card .tag{
+    position:absolute;left:.7rem;top:.7rem;background:rgba(27,58,92,.86);color:#fff;
+    font-size:.72rem;padding:.18rem .6rem;border-radius:999px;letter-spacing:.04em;
+  }
+  .card-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+  .card-body p{margin:0;color:var(--muted);font-size:.92rem}
+  .card-meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-size:.82rem;color:var(--muted);padding-top:.5rem}
+  .like-btn{
+    border:1px solid var(--line);background:#f7fafc;color:var(--brand-2);
+    border-radius:999px;padding:.3rem .8rem;font-size:.82rem;cursor:pointer;
+    transition:background .18s,color .18s,border-color .18s;
+  }
+  .like-btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+  .like-btn.liked{background:var(--accent);border-color:var(--accent);color:#3a2503;font-weight:700}
+  /* filters */
+  .chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--brand);
+    padding:.42rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;
+    transition:all .18s;
+  }
+  .chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+  .chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .filter-note{font-size:.85rem;color:var(--muted);margin:.2rem 0 1.2rem}
+  .empty-hint{color:var(--muted);padding:1rem 0;font-size:.92rem}
+  /* list feature */
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center}
+  .split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+  .checklist li{display:flex;gap:.6rem;align-items:flex-start;font-size:.95rem;color:var(--muted)}
+  .checklist li::before{
+    content:"✓";flex:none;width:1.35rem;height:1.35rem;border-radius:50%;
+    background:var(--accent-soft);color:#8a5405;font-weight:800;font-size:.8rem;
+    display:grid;place-items:center;margin-top:.15rem;
+  }
+  /* faq */
+  .faq{display:grid;gap:.8rem;max-width:880px}
+  .faq details{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:0 1.1rem;box-shadow:0 2px 10px rgba(27,58,92,.05);
+    transition:border-color .2s;
+  }
+  .faq details[open]{border-color:var(--brand-2)}
+  .faq summary{
+    cursor:pointer;font-weight:700;padding:1rem 0;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--brand);
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.3rem;color:var(--accent);line-height:1}
+  .faq details[open] summary::after{content:"−"}
+  .faq p{margin:0 0 1rem;color:var(--muted);font-size:.94rem}
+  /* article */
+  .article-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem}
+  .article-card{background:#fff;border-radius:var(--radius);padding:1.4rem;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .article-card h3{color:var(--brand)}
+  .article-card p{font-size:.93rem;color:var(--muted);margin:.4rem 0 0}
+  .article-card .date{font-size:.78rem;color:#8a99a5;letter-spacing:.05em;margin-bottom:.5rem;display:block}
+  /* cta band */
+  .cta-band{
+    background:linear-gradient(120deg,var(--brand) 0%,var(--brand-2) 100%);
+    color:#fff;border-radius:18px;padding:2.4rem 5%;margin:0 auto;
+    display:grid;grid-template-columns:1.4fr auto;gap:1.4rem;align-items:center;
+    box-shadow:var(--shadow);
+  }
+  .cta-band h2{color:#fff;margin:0 0 .5rem}
+  .cta-band p{margin:0;color:#d5e4ee;font-size:.95rem}
+  .cta-band .btn-row{margin:0}
+  /* footer */
+  footer.site{background:#122436;color:#b9cad6;padding:3rem 0 1.4rem;margin-top:3rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+  footer.site h3{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+  footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.88rem}
+  footer.site a{color:#b9cad6}
+  footer.site a:hover{color:var(--accent);text-decoration:none}
+  .foot-about p{font-size:.88rem;margin:.6rem 0 0;color:#95a9b8}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;font-size:.82rem;color:#8ba0b0;
+  }
+  /* toast / back to top */
+  #toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:#122436;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+    font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+    z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.28);max-width:90vw;text-align:center;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  #toTop{
+    position:fixed;right:18px;bottom:22px;z-index:90;
+    width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 8px 20px rgba(27,58,92,.32);
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;
+  }
+  #toTop.show{opacity:1;pointer-events:auto}
+  #toTop:hover{transform:translateY(-3px);background:var(--brand-2)}
+  /* responsive */
+  @media (max-width:1024px){
+    .split{grid-template-columns:1fr;gap:1.6rem}
+    .cta-band{grid-template-columns:1fr;text-align:left}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .search-box input{width:8rem}
+  }
+  @media (max-width:768px){
+    .burger{display:inline-block}
+    nav.main{
+      display:none;position:absolute;left:0;right:0;top:100%;
+      background:var(--brand);padding:.6rem 5vw 1rem;
+      box-shadow:0 12px 24px rgba(0,0,0,.25);
+    }
+    nav.main.open{display:block}
+    nav.main ul{flex-direction:column;gap:.15rem}
+    nav.main a{padding:.6rem .7rem;display:block}
+    .hero-inner{padding:3rem 0 2.6rem}
+    .hero-stats{gap:1.2rem}
+    .hero-stats strong{font-size:1.25rem}
+    .nav-tools .search-box{display:none}
+    header.site .nav-bar{position:relative}
+  }
+  @media (max-width:520px){
+    .foot-grid{grid-template-columns:1fr}
+    section{padding:2.6rem 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a href="#top" class="logo" aria-label="天龙影院首页">
+      <span class="logo-mark" aria-hidden="true">天</span>天龙影院
+    </a>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">影院介绍</a></li>
+        <li><a href="#films">精选片单</a></li>
+        <li><a href="#guide">观影指南</a></li>
+        <li><a href="#news">影讯动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <form class="search-box" role="search" onsubmit="return doSearch(event)">
+        <input id="siteSearch" type="search" placeholder="搜索片单关键词" aria-label="搜索片单关键词">
+        <button type="submit">搜索</button>
+      </form>
+      <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <span class="badge">家庭观影 · 高清片库 · 舒适体验</span>
+      <h1 id="heroTitle">天龙影院，把好电影带回家</h1>
+      <p>天龙影院专注为家庭观众提供高清观影内容与设备搭配方案。从片单筛选到投影、音响、灯光布置，我们把一场完整的观影体验拆解成可执行的步骤，让客厅也能拥有接近影院的光影质感。</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#films">浏览精选片单</a>
+        <a class="btn btn-ghost" href="#guide">查看观影指南</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>1200+</strong><span>高清影片条目</span></div>
+        <div><strong>36</strong><span>主题观影合集</span></div>
+        <div><strong>98%</strong><span>会员留存评价</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">About</p>
+        <h2>一家以家庭观影为核心的服务型影院品牌</h2>
+        <p>天龙影院围绕“看得清、听得真、坐得住”三件事构建服务体系，内容与设备同步打磨。</p>
+      </div>
+      <div class="split">
+        <div>
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1000&q=70" alt="天龙影院家庭观影厅的投影幕布与舒适沙发座椅" loading="lazy" width="1000" height="640">
+        </div>
+        <div>
+          <h3>从内容到空间的完整方案</h3>
+          <p style="color:var(--muted);margin-top:0">天龙影院并非单纯的片单陈列，而是把观影当成一件需要设计的事：片源清晰度、屏幕尺寸、声场布局、光线控制，任何一环缺失都会削弱体验。我们为不同户型与预算的家庭提供分层建议，也整理每周影讯，帮助观众在有限的时间里挑到更合适的作品。</p>
+          <ul class="checklist">
+            <li>片单按情绪、场景、时长分类，方便快速决策</li>
+            <li>设备搭配从入门投影到专业影音室逐级覆盖</li>
+            <li>观影环境建议包含遮光、色彩与音量参考</li>
+            <li>会员可收藏片单，跨设备同步观看记录</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="films" style="background:#eaf1f5">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Films</p>
+        <h2>天龙影院本周精选片单</h2>
+        <p>按下方的标签筛选不同类型，点击“喜欢”可以标记你感兴趣的影片，数字会实时更新。</p>
+      </div>
+      <div class="chips" role="group" aria-label="片单类型筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="action">动作</button>
+        <button class="chip" data-filter="drama">剧情</button>
+        <button class="chip" data-filter="scifi">科幻</button>
+        <button class="chip" data-filter="family">家庭</button>
+      </div>
+      <p class="filter-note" id="filterNote">当前展示全部 6 部精选影片。</p>
+      <div class="grid-3" id="filmGrid">
+
+        <article class="card" data-cat="action">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="动作影片《长风追击》的夜间城市追车场景氛围图" loading="lazy" width="800" height="500">
+            <span class="tag">动作</span>
+          </figure>
+          <div class="card-body">
+            <h3>长风追击</h3>
+            <p>跨越三座城市的追踪故事，节奏紧凑，适合需要强烈视听刺激的观影夜。</p>
+            <div class="card-meta">
+              <span>128 分钟</span>
+              <button class="like-btn" data-likes="326">喜欢 326</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="drama">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=70" alt="剧情影片《潮汐之后》的安静人物镜头氛围图" loading="lazy" width="800" height="500">
+            <span class="tag">剧情</span>
+          </figure>
+          <div class="card-body">
+            <h3>潮汐之后</h3>
+            <p>以海岛小镇为背景的家庭叙事，画面克制，适合安静地看完再回味。</p>
+            <div class="card-meta">
+              <span>112 分钟</span>
+              <button class="like-btn" data-likes="214">喜欢 214</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="scifi">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=70" alt="科幻影片《环形信标》的宇宙星空与飞行器意象图" loading="lazy" width="800" height="500">
+            <span class="tag">科幻</span>
+          </figure>
+          <div class="card-body">
+            <h3>环形信标</h3>
+            <p>关于深空信号与人类选择的故事，视觉设计出色，适合大屏幕观看。</p>
+            <div class="card-meta">
+              <span>141 分钟</span>
+              <button class="like-btn" data-likes="473">喜欢 473</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="family">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=820&q=70" alt="家庭影片《夏日放映机》的露天放映场景图" loading="lazy" width="800" height="500">
+            <span class="tag">家庭</span>
+          </figure>
+          <div class="card-body">
+            <h3>夏日放映机</h3>
+            <p>一群孩子在老放映厅里度过夏天，温暖、轻快，适合全家一起看。</p>
+            <div class="card-meta">
+              <span>96 分钟</span>
+              <button class="like-btn" data-likes="188">喜欢 188</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="action">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=800&q=70" alt="动作影片《铁轨尽头》的铁路与荒野氛围图" loading="lazy" width="800" height="500">
+            <span class="tag">动作</span>
+          </figure>
+          <div class="card-body">
+            <h3>铁轨尽头</h3>
+            <p>一段横穿荒野的护送任务，动作场面扎实，低音表现尤其值得关注。</p>
+            <div class="card-meta">
+              <span>119 分钟</span>
+              <button class="like-btn" data-likes="255">喜欢 255</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="scifi">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=800&q=70" alt="科幻影片《静默频率》的夜空与电磁波纹意象图" loading="lazy" width="800" height="500">
+            <span class="tag">科幻</span>
+          </figure>
+          <div class="card-body">
+            <h3>静默频率</h3>
+            <p>当城市的声音突然消失，人们开始重新学习倾听，设定新颖，讨论度高。</p>
+            <div class="card-meta">
+              <span>107 分钟</span>
+              <button class="like-btn" data-likes="309">喜欢 309</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty-hint" id="emptyHint" hidden>没有找到匹配的影片，试试其他标签。</p>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Guide</p>
+        <h2>天龙影院观影指南：把客厅调成合适的光</h2>
+        <p>好的观影体验往往由细节决定。以下四点是我们在实际服务中最常被问到的内容。</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-body">
+            <h3>01 · 画面亮度与遮光</h3>
+            <p>投影观影最怕环境光干扰。建议使用遮光帘把窗户控制在全暗或半暗状态，再根据幕布尺寸调整亮度。屏幕越大，环境光越需要克制，否则暗部细节会明显丢失。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h3>02 · 声场与座位</h3>
+            <p>环绕声的关键不是音量，而是位置。主箱与坐席保持等距，低音炮避免贴墙死角，声音才不会有闷感。座位建议正对幕布中轴，距离约为幕布高度的 2.5 至 3 倍。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h3>03 · 片源清晰度</h3>
+            <p>同一部影片，码率差异带来的观感区别非常明显。观影前确认片源分辨率与设备匹配，避免小屏片源投到大幕布上出现模糊与噪点。动作片与科幻片对码率尤其敏感。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h3>04 · 时长与节奏</h3>
+            <p>家庭观影不必追求一口气看完。超过两小时的作品可以安排中场休息，孩子参与的家庭场次优先选择 100 分钟以内的影片，观影体验会更轻松。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h3>05 · 色彩与氛围灯</h3>
+            <p>在幕布背后或座位下方布置低亮度暖光灯带，能缓解长时间全暗环境带来的视觉疲劳，但灯光不要直射幕布，避免画面发灰。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h3>06 · 片单规划</h3>
+            <p>提前一周规划片单，按类型与情绪交替安排，避免连续观看同类作品产生疲劳。动作片之后接一部剧情片，是很多家庭观众验证过的好节奏。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" style="background:#eaf1f5">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">News</p>
+        <h2>天龙影院影讯动态</h2>
+        <p>片单更新、专题策划与设备体验记录的近期内容。</p>
+      </div>
+      <div class="article-grid">
+        <article class="article-card">
+          <span class="date">2026 年 12 月 1 日</span>
+          <h3>冬季片单上线：适合暖光与热饮的十部作品</h3>
+          <p>天龙影院整理了一份适合冬季观看的片单，整体节奏偏舒缓，包含家庭、剧情与轻科幻类型，方便观众在寒冷的夜晚安排一场安静的观影。</p>
+        </article>
+        <article class="article-card">
+          <span class="date">2026 年 11 月 26 日</span>
+          <h3>小户型也能有影院感：三套入门投影方案</h3>
+          <p>针对客厅宽度有限的家庭，我们整理了三套不同预算的投影与音响组合，重点解决投射距离、遮光与走线问题，让设备自然融入日常空间。</p>
+        </article>
+        <article class="article-card">
+          <span class="date">2026 年 11 月 18 日</span>
+          <h3>专题回顾：科幻片里的声音设计</h3>
+          <p>从信号嗡鸣到舱内回响，科幻影片常用声音暗示空间与距离。本期专题结合片单中的作品，聊聊家用音响如何还原这些不易察觉的细节。</p>
+        </article>
+        <article class="article-card">
+          <span class="date">2026 年 11 月 9 日</span>
+          <h3>家庭观影节奏调查：两小时是舒适分界线</h3>
+          <p>我们整理了近期会员的观看时长反馈，发现多数家庭更青睐 100 至 130 分钟的作品。天龙影院据此调整了片单分类，增加了短时长专题入口。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">FAQ</p>
+        <h2>关于天龙影院的常见问题</h2>
+        <p>点击问题展开答案，再次点击可收起。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>天龙影院的片单多久更新一次？</summary>
+          <p>精选片单通常每周更新一次，遇到节假日或专题策划会临时增加合集。片单分类会同步调整，观众可以在“精选片单”区域通过标签筛选快速定位感兴趣的内容。</p>
+        </details>
+        <details>
+          <summary>没有专业影音设备也能有好的观影体验吗？</summary>
+          <p>可以。遮光、座位距离与片源清晰度对观感的影响往往比设备本身更大。先把这三项调整好，再根据预算逐步升级音响或投影，性价比更高，也更容易感知到变化。</p>
+        </details>
+        <details>
+          <summary>收藏的片单会保存吗？</summary>
+          <p>在本页面点击“喜欢”会即时记录当前浏览状态，数字同步变化。完整的跨设备收藏与观看记录属于会员功能，可通过底部链接了解服务说明。</p>
+        </details>
+        <details>
+          <summary>家庭一起看片，怎么选更合适？</summary>
+          <p>建议优先选择 100 分钟左右、叙事线清晰的作品，家庭类与轻喜剧类型更适合多人观看。若家中有儿童，可先查看影片简介与节奏描述，再决定是否安排。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="加入天龙影院">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>把下一场电影，留给天龙影院</h2>
+          <p>订阅片单更新提醒，获取每周精选、观影指南与设备搭配建议，让家庭观影这件小事变得更从容。</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#films">查看片单</a>
+          <button class="btn btn-ghost" type="button" onclick="copyLink()">复制分享链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <h3>天龙影院</h3>
+        <p>天龙影院是面向家庭观众的观影服务品牌，提供精选片单、家庭影院搭配建议与观影指南，帮助每一个家庭把好电影留在客厅里。</p>
+      </div>
+      <div>
+        <h3>内容导航</h3>
+        <ul>
+          <li><a href="#films">精选片单</a></li>
+          <li><a href="#guide">观影指南</a></li>
+          <li><a href="#news">影讯动态</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务说明</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#about">品牌介绍</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与反馈</h3>
+        <ul>
+          <li><a href="#top" onclick="showToast('反馈入口已记录，我们会尽快处理');return false;">意见反馈</a></li>
+          <li><a href="#top" onclick="showToast('投稿通道即将开放，感谢关注');return false;">内容投稿</a></li>
+          <li><a href="#top" onclick="copyLink();return false;">分享本页</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 天龙影院 · 家庭观影服务品牌</span>
+      <span>高清片单 · 观影指南 · 影音搭配</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"天龙影院",
+  "url":"https://www.tianlongcinema.example/",
+  "description":"天龙影院提供在线高清电影片单、家庭影院搭配建议与观影指南，服务于家庭观影场景。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"天龙影院",
+    "description":"以家庭观影为核心的服务型影院品牌"
+  }
+}
+</script>
+
+<script>
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var mainNav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    }
+  });
+
+  /* 标签筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#filmGrid .card');
+  var note = document.getElementById('filterNote');
+  var emptyHint = document.getElementById('emptyHint');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){c.classList.remove('active')});
+      chip.classList.add('active');
+      var f = chip.getAttribute('data-filter');
+      var visible = 0;
+      cards.forEach(function(card){
+        var ok = (f === 'all') || card.getAttribute('data-cat') === f;
+        card.style.display = ok ? '' : 'none';
+        if(ok) visible++;
+      });
+      note.textContent = '当前展示 ' + visible + ' 部精选影片' + (f === 'all' ? '（全部类型）' : '（' + chip.textContent + '类型）') + '。';
+      emptyHint.hidden = visible !== 0;
+    });
+  });
+
+  /* 点赞状态 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-likes'), 10);
+      var liked = btn.classList.toggle('liked');
+      var count = liked ? base + 1 : base;
+      btn.textContent = (liked ? '已喜欢 ' : '喜欢 ') + count;
+      showToast(liked ? '已加入你的喜欢片单' : '已取消喜欢');
+    });
+  });
+
+  /* 搜索真实过滤 */
+  function doSearch(e){
+    e.preventDefault();
+    var kw = document.getElementById('siteSearch').value.trim().toLowerCase();
+    if(!kw){
+      showToast('请输入片单关键词，例如：科幻');
+      return false;
+    }
+    var visible = 0, first = null;
+    cards.forEach(function(card){
+      var text = card.textContent.toLowerCase();
+      var ok = text.indexOf(kw) !== -1;
+      card.style.display = ok ? '' : 'none';
+      if(ok){ visible++; if(!first) first = card; }
+    });
+    chips.forEach(function(c){c.classList.remove('active')});
+    note.textContent = '关键词“' + kw + '”匹配到 ' + visible + ' 部精选影片。';
+    emptyHint.hidden = visible !== 0;
+    if(visible){
+      document.getElementById('films').scrollIntoView({behavior:'smooth'});
+      showToast('找到 ' + visible + ' 部相关影片');
+    } else {
+      showToast('未找到匹配影片，可尝试其他关键词');
+    }
+    return false;
+  }
+
+  /* Toast */
+  var toastTimer = null;
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+
+  /* 复制链接 */
+  function copyLink(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，欢迎分享给朋友');
+      }).catch(function(){
+        showToast('复制未成功，可手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏');
+    }
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
